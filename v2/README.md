@@ -33,6 +33,33 @@ pip install tensorflow
 python3 udise_ocr_tkinter_app.py
 ```
 
+## Train a better model (larger dataset)
+Use the new training script to train on a larger handwritten digit dataset:
+
+```bash
+pip install -r requirements.txt
+pip install tensorflow
+python train_digit_model.py --dataset mnist_plus_emnist --epochs 22 --output-model models/udise_digit_model_large.keras
+```
+
+Notes:
+- `mnist_plus_emnist` trains on MNIST + EMNIST Digits (much larger than MNIST alone).
+- First EMNIST run downloads data automatically via TensorFlow Datasets.
+- Model config is saved automatically at `models/udise_digit_model_large.keras.json`.
+- If EMNIST loading fails with `No module named 'importlib_resources'`, run:
+  `pip install importlib-resources`
+
+Alternative datasets:
+```bash
+python train_digit_model.py --dataset emnist_digits --output-model models/udise_digit_model_emnist.keras
+python train_digit_model.py --dataset mnist --output-model models/udise_digit_model_mnist.keras
+```
+
+After training:
+1. Open Tkinter app.
+2. Load `models/udise_digit_model_large.keras` using `Load Model`.
+3. If auto-picked config is not loaded, browse and load `models/udise_digit_model_large.keras.json`.
+
 ## Usage flow
 1. Select `Excel Input` and optional `Output` Excel.
 2. Set `Sheet`, `Src Col` (image URL column), `Out Col` (UDISE result column), and `Start Row`.

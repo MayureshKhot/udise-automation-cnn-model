@@ -1,0 +1,12 @@
+{
+  "framework": "keras",
+  "image_size": 28,
+  "invert": true,
+  "digit_count": 11,
+  "use_morphology_cleaning": true,
+  "dataset": "mnist_plus_emnist",
+  "architecture": "large_augmented_cnn",
+  "test_accuracy": 0.9715399742126465,
+  "test_loss": 0.10517234355211258,
+  "epochs_ran": 6
+}
